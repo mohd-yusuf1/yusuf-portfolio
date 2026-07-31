@@ -1,4 +1,5 @@
 import './Hero.css';
+import { withBase } from '../utils/paths';
 
 const SOCIALS = [
   {
@@ -86,7 +87,7 @@ export default function Hero() {
         <div className="dot dot1" />
         <div className="dot dot2" />
         <div className="photo-frame">
-          <img src="/images/premium_vector-1682269287900-d96e9a6c188b.avif?w=800&h=800&fit=crop" alt="Mohammad Yusuf" />
+          <img src={withBase('/images/premium_vector-1682269287900-d96e9a6c188b.avif?w=800&h=800&fit=crop')} alt="Mohammad Yusuf" />
         </div>
         <div className="badge-corner">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

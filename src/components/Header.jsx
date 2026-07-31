@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { withBase } from '../utils/paths';
 import './Header.css';
 
 const NAV_LINKS = [
@@ -33,7 +34,7 @@ export default function Header({ activeSection = 'home' }) {
         </div>
 
         <div className="nav-right">
-          <a href="/Mohammad_Yusuf_Resume.pdf" download className="btn btn-primary">
+          <a href={withBase('/Mohammad_Yusuf_Resume.pdf')} download className="btn btn-primary">
             <span className="cv-label-full">Download CV</span>
             <span className="cv-label-short">CV</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">

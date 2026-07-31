@@ -1,4 +1,5 @@
 import './Projects.css';
+import { withBase } from '../utils/paths';
 
 const GoArrow = () => (
   <span className="go-arrow">
@@ -63,7 +64,7 @@ export default function Projects() {
               <div className={`project-media ${project.media}`}>
                 <img
                   className="project-media-img"
-                  src={project.image}
+                  src={withBase(project.image)}
                   alt={project.heading}
                   loading="lazy"
                 />
