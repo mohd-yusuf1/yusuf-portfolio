@@ -1,0 +1,138 @@
+.projects-head{
+  display:flex;
+  justify-content:center;
+  margin-bottom:48px;
+}
+
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+
+.project-card{
+  display:flex;
+  flex-direction:column;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+
+.project-card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow-lg);
+}
+
+.project-media{
+  position:relative;
+  height:190px;
+  overflow:hidden;
+}
+
+.project-media-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .3s ease;
+}
+
+.project-card:hover .project-media-img{
+  transform:scale(1.05);
+}
+
+.project-media-overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  padding:18px;
+  color:#fff;
+  background:linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.55) 100%);
+}
+
+.project-media-overlay .tag{
+  display:inline-block;
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(4px);
+  font-size:11.5px;
+  font-weight:600;
+  padding:6px 12px;
+  border-radius:999px;
+  width:fit-content;
+}
+
+.media-title{
+  margin-top:auto;
+  font-size:22px;
+  font-weight:800;
+}
+
+.project-body{
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  flex:1;
+}
+
+.project-body h4{
+  font-size:16px;
+  font-weight:700;
+}
+
+.project-body p{
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.6;
+  flex:1;
+}
+
+.project-tags{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:6px;
+}
+
+.tag-row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.stack-tag{
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--primary);
+  background:var(--primary-soft);
+  padding:5px 10px;
+  border-radius:999px;
+}
+
+.go-arrow{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--ink);
+  flex-shrink:0;
+  transition:all .18s ease;
+}
+
+.project-card:hover .go-arrow{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#fff;
+}
+
+@media (max-width:900px){
+  .projects-grid{
+    grid-template-columns:1fr;
+  }
+}
