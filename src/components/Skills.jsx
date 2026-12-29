@@ -4,8 +4,12 @@ import './Skills.css';
 const SKILLS = [
   { mark: 'react', name: 'React', use: 'Front end of SOM', featured: true },
   { mark: 'reactNative', name: 'React Native', use: 'CLI and Expo' },
-  { mark: 'node', name: 'Node.js', use: 'APIs, with Express' },
+  { mark: 'node', name: 'Node.js', use: 'Back end of Restocare' },
   { mark: 'javascript', name: 'JavaScript', use: 'In every project' },
+  { mark: 'typescript', name: 'TypeScript', use: 'Safer, typed code' },
+  { mark: 'express', name: 'Express', use: 'Routes and APIs' },
+  { mark: 'html', name: 'HTML and CSS', use: 'Pages and layouts' },
+  { mark: 'git', name: 'Git', use: 'With GitHub' },
   { mark: 'sql', name: 'SQL', use: 'Schemas, joins, fast queries', featured: true },
   { mark: 'postgres', name: 'PostgreSQL', use: 'Behind SOM' },
   { mark: 'mysql', name: 'MySQL', use: 'Behind RMA' },
@@ -23,8 +27,8 @@ export default function Skills() {
         <div className="skills-copy">
           <h2 className="display section-title metal">What I build with</h2>
           <p>
-            From the first screen to the last query. I also use Express, HTML5, CSS3, Bootstrap, C,
-            C++, Excel, GCP, Git, GitHub and Claude Code.
+            From the first screen to the last query. I also use Bootstrap, C, C++, Excel, GCP and
+            Claude Code.
           </p>
         </div>
         <ul className="skills-grid">

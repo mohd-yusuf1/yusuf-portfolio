@@ -24,6 +24,17 @@ const MARKS = {
   ),
   node: <><path d="M24 4L41 14V34L24 44L7 34V14Z" />{label('JS', 30, 16)}</>,
   javascript: <><rect x="6" y="6" width="36" height="36" rx="3" />{label('JS', 36, 18)}</>,
+  typescript: <><rect x="6" y="6" width="36" height="36" rx="3" />{label('TS', 36, 18)}</>,
+  express: <><circle cx="24" cy="24" r="20" />{label('ex', 30, 19)}</>,
+  html: <path d="M15 13L4 24l11 11M33 13l11 11-11 11M28 8l-8 32" />,
+  git: (
+    <>
+      <circle cx="14" cy="10" r="5" />
+      <circle cx="14" cy="38" r="5" />
+      <circle cx="35" cy="17" r="5" />
+      <path d="M14 15v18M35 22c0 8-21 4-21 11" />
+    </>
+  ),
   sql: <><rect x="4" y="7" width="40" height="34" rx="4" /><path d="M4 16H44" />{label('SQL', 35, 15)}</>,
   postgres: (
     <>
