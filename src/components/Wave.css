@@ -1,0 +1,29 @@
+.wave {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--wave);
+  margin: -2px 0;
+  overflow: visible;
+}
+
+.wave-to-light { background: var(--bg); }
+.wave-to-light .wave-fill { fill: var(--light); }
+.wave-to-light .wave-line { stroke: #B4BFD3; }
+
+.wave-to-dark { background: var(--light); }
+.wave-to-dark .wave-fill { fill: var(--bg); }
+.wave-to-dark .wave-line { stroke: #33518F; }
+
+.wave-clear {
+  z-index: 1;
+  background: transparent;
+}
+
+.wave-clear.wave-to-dark .wave-fill { fill: var(--light); }
+
+.wave-line {
+  fill: none;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}

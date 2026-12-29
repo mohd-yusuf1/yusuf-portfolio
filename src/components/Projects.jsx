@@ -1,93 +1,69 @@
-import './Projects.css';
+import Icon from './Icon';
 import { withBase } from '../utils/paths';
-
-const GoArrow = () => (
-  <span className="go-arrow">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-      <line x1="7" y1="17" x2="17" y2="7" />
-      <polyline points="7 7 17 7 17 17" />
-    </svg>
-  </span>
-);
+import './Projects.css';
 
 const PROJECTS = [
   {
-    tag: 'Live on Infinity',
-    title: 'RMA System',
-    heading: 'RMA – Return Merchandise Authorization',
-    desc: 'A full-stack platform that streamlines product return and authorization workflows, with backend logic tuned for high-volume transactions.',
-    stack: ['HTML5,CSS3,Javascript', 'Php', 'MySQL', 'Infinity'],
-    media: 'media-1',
-    image: '/images/projects/rma-system.png',
-    href:  'https://xpia-rma.great-site.net/'
+    name: 'SOM',
+    line: 'Sales orders, from entry to dispatch',
+    body: 'Orders, clients, dispatch and daily reports in one system. Built at XPEYE Electronic, deployed on AWS.',
+    stack: 'React, Node.js, Express, PostgreSQL, AWS',
+    image: '/images/projects/som.jpg',
+    alt: 'SOM dashboard with order, client and user counts above a chart',
+    href: '#contact',
+    action: 'Ask for a walkthrough',
   },
   {
-    tag: 'Live on AWS',
-    title: 'Sales Order Management',
-    heading: 'SOM – Sales Order Management System',
-    desc: 'A comprehensive order management system deployed on AWS EC2 and RDS, built for high availability and seamless production order processing.',
-    stack: ['React', 'Node.js', 'Express.js', 'PostgreSql', 'AWS'],
-    media: 'media-2',
-    image: '/images/projects/som-system.png',
+    name: 'RMA',
+    line: 'Product returns, handled in one place',
+    body: 'Return requests, approvals and challans with a live dashboard. Built at XPEYE Electronic, live on Infinity.',
+    stack: 'PHP, MySQL, JavaScript',
+    image: '/images/projects/rma.jpg',
+    alt: 'RMA dashboard with case and challan totals above two charts',
+    href: 'https://xpia-rma1.great-site.net/',
+    action: 'Open RMA',
   },
   {
-    tag: 'Live · raaheaakhirah.org',
-    title: 'Raah-e-Akhirah',
-    heading: 'Raah-e-Akhirah – NGO Website',
-    desc: 'Built a full-stack client website for an NGO with an admin panel supporting CRUD operations for donation records, projects, and QR codes.Designed a JSON file and folder-based storage system to persist and manage all admin-entered data.',
-    stack: ['Client Project', 'HTML5', 'CSS3', 'Javascript', 'JSON', 'Cloudflare'],
-    media: 'media-3',
-    image: '/images/projects/raah-e-akhirah.png',
+    name: 'Raah-e-Aakhirah',
+    line: 'A relief NGO that runs its own site',
+    body: 'Freshly redesigned, with live campaigns, funding progress and video reports. An admin panel lets the team run it. I did all of it, from planning to launch.',
+    stack: 'JavaScript, JSON storage, Cloudflare',
+    image: '/images/projects/raah-e-aakhirah.jpg',
+    alt: 'Raah-e-Aakhirah home page with the headline Delivering Hope to Gaza',
     href: 'https://raaheaakhirah.org/',
+    action: 'Visit the site',
   },
 ];
 
 export default function Projects() {
   return (
-    <section id="projects">
-      <div className="projects-head">
-        <div className="section-head" style={{ marginBottom: 0 }}>
-          <span className="section-eyebrow">Featured Projects</span>
-          <h2 className="section-title">Some of my recent work</h2>
+    <section id="work" className="work">
+      <div className="work-inner wrap">
+        <h2 className="display section-title metal">Built and shipped</h2>
+        <div className="work-cards">
+          {PROJECTS.map((project) => {
+            const external = project.href.startsWith('http');
+            return (
+              <article key={project.name} className="work-card">
+                <img src={withBase(project.image)} alt={project.alt} loading="lazy" />
+                <div className="work-body">
+                  <h3 className="display">{project.name}</h3>
+                  <p className="work-line">{project.line}</p>
+                  <p className="work-text">{project.body}</p>
+                  <p className="work-stack">{project.stack}</p>
+                  <a
+                    href={project.href}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener' : undefined}
+                  >
+                    {project.action}
+                    <Icon name="arrow" size={18} />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
         </div>
-      </div>
-
-      <div className="projects-grid">
-        {PROJECTS.map((project) => {
-          const CardTag = project.href ? 'a' : 'div';
-          const cardProps = project.href
-            ? { href: project.href, target: '_blank', rel: 'noopener' }
-            : {};
-
-          return (
-            <CardTag className="project-card" key={project.title} {...cardProps}>
-              <div className={`project-media ${project.media}`}>
-                <img
-                  className="project-media-img"
-                  src={withBase(project.image)}
-                  alt={project.heading}
-                  loading="lazy"
-                />
-                <div className="project-media-overlay">
-                  <span className="tag">{project.tag}</span>
-                  <div className="media-title">{project.title}</div>
-                </div>
-              </div>
-              <div className="project-body">
-                <h4>{project.heading}</h4>
-                <p>{project.desc}</p>
-                <div className="project-tags">
-                  <div className="tag-row">
-                    {project.stack.map((s) => (
-                      <span className="stack-tag" key={s}>{s}</span>
-                    ))}
-                  </div>
-                  <GoArrow />
-                </div>
-              </div>
-            </CardTag>
-          );
-        })}
       </div>
     </section>
   );

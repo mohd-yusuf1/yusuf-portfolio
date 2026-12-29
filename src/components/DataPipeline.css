@@ -1,0 +1,86 @@
+/* Overlaps the dividers: the moving dots otherwise leave a hairline gap there */
+.data {
+  position: relative;
+  z-index: 1;
+  margin: -4px 0 -6px;
+  background: var(--bg);
+}
+
+.data-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(36px, 4vw, 56px);
+  padding-block: clamp(40px, 5vw, 72px);
+}
+
+.data-inner .btn { align-self: flex-start; }
+
+.pipeline {
+  display: flex;
+  align-items: stretch;
+}
+
+.stage {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 30px 28px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.stage-featured {
+  border-color: #3F6FD8;
+  background: var(--panel-blue);
+}
+
+.stage h3 { font-size: 56px; }
+.stage p { color: var(--text-soft); }
+
+.stage .stage-tools {
+  margin-top: auto;
+  padding-top: 10px;
+  font-weight: 600;
+  color: var(--sky);
+}
+
+.pipe {
+  flex: 0 0 84px;
+  align-self: center;
+  position: relative;
+  height: 14px;
+  background: linear-gradient(#3F6FD8, #3F6FD8) 0 50% / 100% 2px no-repeat;
+}
+
+.pipe i {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sky);
+  animation: pipe-flow 2.4s linear infinite;
+}
+
+.pipe i + i { animation-delay: -1.2s; }
+
+@keyframes pipe-flow {
+  from { transform: translateX(0); }
+  to { transform: translateX(74px); }
+}
+
+@media (max-width: 900px) {
+  .pipeline { flex-direction: column; }
+  .stage { flex: none; }
+  .pipe { flex: none; width: 84px; margin: 36px 0; transform: rotate(90deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipe i { animation: none; }
+  .pipe i + i { left: 50%; }
+}
