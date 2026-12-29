@@ -1,74 +1,77 @@
-.about-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:56px;
-  align-items:start;
+/* Above the next divider, so the rings can overlap it */
+.about { z-index: 1; }
+
+.about-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px clamp(40px, 7vw, 110px);
+  padding-block: clamp(24px, 3vw, 40px);
 }
 
-.about-left p{
-  color:var(--muted);
-  font-size:15px;
-  line-height:1.75;
-  margin-bottom:18px;
+.portrait {
+  position: relative;
+  flex: 1 1 320px;
+  min-width: 0;
+  max-width: 470px;
 }
 
-.about-left .btn{
-  margin-top:8px;
+.portrait-rings {
+  position: absolute;
+  inset: -9%;
+  width: 118%;
+  height: 118%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--blue);
 }
 
-.info-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:16px;
+.portrait-man {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 70% 22%, #5C93FF, #2563EB 45%, #163A94);
 }
 
-.info-item{
-  display:flex;
-  align-items:flex-start;
-  gap:12px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius-md);
-  padding:16px;
+.about-copy {
+  flex: 1.35 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
 }
 
-.info-item .ico{
-  width:34px;
-  height:34px;
-  border-radius:9px;
-  background:var(--primary-soft);
-  color:var(--primary);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-shrink:0;
+.about-copy > p {
+  max-width: 36em;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--ink-soft);
 }
 
-.info-item .label{
-  display:block;
-  font-size:11px;
-  color:var(--muted);
-  text-transform:uppercase;
-  letter-spacing:0.04em;
-  margin-bottom:3px;
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 24px;
+  padding-top: 10px;
 }
 
-.info-item .value{
-  display:block;
-  font-size:14px;
-  font-weight:600;
-  word-break:break-word;
+.stats > div {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
-@media (max-width:900px){
-  .about-grid{
-    grid-template-columns:1fr;
-    gap:32px;
-  }
+.stats dt {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink-soft);
 }
 
-@media (max-width:480px){
-  .info-grid{
-    grid-template-columns:1fr;
-  }
+.stats dd {
+  font-size: clamp(56px, 6vw, 84px);
+  line-height: 0.9;
+  color: var(--blue);
 }

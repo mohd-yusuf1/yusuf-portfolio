@@ -1,110 +1,61 @@
 import './About.css';
 
-const INFO = [
-  {
-    label: 'Name',
-    value: 'Mohammad Yusuf',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-        <circle cx="12" cy="7" r="4" />
-      </svg>
-    ),
-  },
-  {
-    label: 'Location',
-    value: 'New Delhi, India',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z" />
-        <circle cx="12" cy="10" r="3" />
-      </svg>
-    ),
-  },
-  {
-    label: 'Email',
-    value: 'yusufsheikh5348309@gmail.com',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M22 6c0-1.1-.9-2-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6z" />
-        <polyline points="22,6 12,13 2,6" />
-      </svg>
-    ),
-  },
-  {
-    label: 'Availability',
-    value: 'Open to work',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <circle cx="12" cy="12" r="10" />
-        <polyline points="12 6 12 12 16 14" />
-      </svg>
-    ),
-  },
-  {
-    label: 'Experience',
-    value: '2+ Years',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <rect x="2" y="7" width="20" height="14" rx="2" />
-        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-      </svg>
-    ),
-  },
-  {
-    label: 'Freelance',
-    value: 'Available',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <line x1="22" y1="2" x2="11" y2="13" />
-        <polygon points="22 2 15 22 11 13 2 9 22 2" />
-      </svg>
-    ),
-  },
+const STATS = [
+  { value: '2+', label: 'Years building apps' },
+  { value: '3', label: 'Web systems built' },
+  { value: '2', label: 'Mobile apps built' },
+  { value: '2+', label: 'Happy clients' },
 ];
+
+function Portrait() {
+  return (
+    <div className="portrait">
+      <svg className="portrait-rings" aria-hidden="true" viewBox="0 0 470 470">
+        {Array.from({ length: 10 }, (_, i) => (
+          <ellipse
+            key={i}
+            cx="235"
+            cy="235"
+            rx={214 + i * 5}
+            ry={204 - i * 3}
+            transform={`rotate(${i * 11} 235 235)`}
+            opacity={0.5 - 0.045 * i}
+          />
+        ))}
+      </svg>
+      <svg className="portrait-man" role="img" aria-label="Icon of a man" viewBox="0 0 400 400">
+        <path d="M46 400C46 322 108 292 200 292S354 322 354 400Z" fill="#0A1020" />
+        <path d="M150 297L200 356L250 297L232 284H168Z" fill="#EAF2FF" />
+        <path d="M170 236H230V292C230 312 170 312 170 292Z" fill="#B4CEFF" />
+        <ellipse cx="137" cy="188" rx="13" ry="20" fill="#B4CEFF" />
+        <ellipse cx="263" cy="188" rx="13" ry="20" fill="#B4CEFF" />
+        <path d="M138 150C138 112 164 96 200 96S262 112 262 150V196C262 240 232 268 200 268S138 240 138 196Z" fill="#DCE9FF" />
+        <path d="M132 178C122 106 154 74 206 72C262 70 284 112 268 178C264 160 258 148 248 140C220 150 184 146 164 128C150 140 138 156 132 178Z" fill="#0A1020" />
+      </svg>
+    </div>
+  );
+}
 
 export default function About() {
   return (
-    <section id="about">
-      <div className="section-head">
-        <span className="section-eyebrow">About Me</span>
-        <h2 className="section-title">
-          Passionate about turning ideas into{' '}
-          <span style={{ color: 'var(--primary)' }}>real-world solutions.</span>
-        </h2>
-      </div>
-
-      <div className="about-grid">
-        <div className="about-left">
+    <section id="about" className="about light">
+      <div className="about-inner wrap">
+        <Portrait />
+        <div className="about-copy">
+          <h2 className="display section-title">I build it, ship it and keep it running</h2>
           <p>
-            I'm a Full Stack Developer with 2+ years of hands-on experience building production
-            websites (React, Node.js, and PostgreSQL) & mobile app (React Native, Node.js, and Expo). I've shipped systems currently
-            live in business use, deployed and managed on AWS.
+            My systems run real business: sales orders and dispatch, product returns, an NGO’s
+            donation records. I care about clean architecture, fast queries and building things
+            people rely on. I’m open to jobs and freelance work.
           </p>
-          <p>
-            I'm currently upskilling into Data Engineering — Python, PySpark, and Databricks — to
-            bridge backend development with data workflows. I care about clean architecture, query
-            performance, and building things people actually rely on.
-          </p>
-          <a href="#contact" className="btn btn-outline">
-            More About Me
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </a>
-        </div>
-
-        <div className="info-grid">
-          {INFO.map((item) => (
-            <div className="info-item" key={item.label}>
-              <span className="ico">{item.icon}</span>
-              <div>
-                <span className="label">{item.label}</span>
-                <span className="value">{item.value}</span>
+          <dl className="stats">
+            {STATS.map((stat) => (
+              <div key={stat.label}>
+                <dt>{stat.label}</dt>
+                <dd className="display">{stat.value}</dd>
               </div>
-            </div>
-          ))}
+            ))}
+          </dl>
         </div>
       </div>
     </section>

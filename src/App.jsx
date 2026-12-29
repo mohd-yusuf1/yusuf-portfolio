@@ -1,50 +1,30 @@
-import { useEffect, useState } from 'react';
-import Header from './components/Header';
-import Hero from './components/Hero';
-import Stats from './components/Stats';
 import About from './components/About';
-import Skills from './components/Skills';
+import Apps from './components/Apps';
+import Contact from './components/Contact';
+import DataPipeline from './components/DataPipeline';
+import Hero from './components/Hero';
+import Journey from './components/Journey';
 import Projects from './components/Projects';
-import Experience from './components/Experience';
-import CtaBanner from './components/CtaBanner';
-import Footer from './components/Footer';
-
-const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'experience', 'contact', 'ctabanner'];
+import Skills from './components/Skills';
+import Wave from './components/Wave';
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState('home');
-
-  useEffect(() => {
-    const sections = SECTION_IDS
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <>
-      <Header activeSection={activeSection} />
+    <main>
       <Hero />
-      <Stats />
+      <Wave curve="dip" to="light" clear />
       <About />
+      <Wave curve="swell" to="dark" />
       <Skills />
       <Projects />
-      <Experience />
-      <CtaBanner />
-      <Footer />
-    </>
+      <Wave curve="dip" to="light" />
+      <Apps />
+      <Wave curve="swell" to="dark" />
+      <DataPipeline />
+      <Wave curve="rise" to="light" />
+      <Journey />
+      <Wave curve="fall" to="dark" clear />
+      <Contact />
+    </main>
   );
 }

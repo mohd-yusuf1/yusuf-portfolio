@@ -1,0 +1,64 @@
+.contact { position: relative; }
+
+.contact-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding-block: clamp(56px, 6vw, 90px) 32px;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 48px clamp(40px, 6vw, 90px);
+}
+
+.contact-lead {
+  flex: 1.3 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.contact h2 {
+  padding-bottom: 0;
+  font-size: clamp(66px, 10.4vw, 156px);
+  font-weight: 900;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.contact-card {
+  flex: 1 1 380px;
+  min-width: 0;
+  padding: 14px 28px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(8, 12, 22, 0.86);
+}
+
+.contact-card > * {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 20px;
+  min-height: 64px;
+  padding: 10px 0;
+  color: var(--text);
+  font-size: clamp(18px, 1.6vw, 22px);
+  text-decoration: none;
+}
+
+.contact-card > a { border-bottom: 1px solid var(--line); }
+.contact-card span { color: var(--text-dim); }
+.contact-card strong { font-weight: 600; overflow-wrap: anywhere; }
+
+.contact footer {
+  font-size: 16px;
+  color: var(--text-dim);
+}

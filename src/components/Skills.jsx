@@ -1,44 +1,43 @@
+import SkillMark from './SkillMark';
 import './Skills.css';
-import { Icon } from "@iconify/react";
 
 const SKILLS = [
-  { name: "JavaScript", icon: "logos:javascript" },
-  { name: "Python", icon: "logos:python" },
-  { name: "Php",  icon: "logos:php"},
-  { name: "React", icon: "logos:react" },
-  { name: "Node.js", icon: "logos:nodejs-icon" },
-  { name: "Express.js", icon: "simple-icons:express" },
-  { name: "PostgreSQL", icon: "logos:postgresql" },
-  { name: "MySQL", icon: "logos:mysql" },
-  { name: "AWS", icon: "logos:aws" },
-  { name: "HTML5", icon: "logos:html-5" },
-  { name: "CSS3", icon: "logos:css-3" },
-  { name: "Git", icon: "logos:git-icon" },
-  { name: "PySpark", icon: "logos:apache-spark", learning: true },
-  { name: "Databricks", icon: "simple-icons:databricks", learning: true },
+  { mark: 'react', name: 'React', use: 'Front end of SOM', featured: true },
+  { mark: 'reactNative', name: 'React Native', use: 'CLI and Expo' },
+  { mark: 'node', name: 'Node.js', use: 'APIs, with Express' },
+  { mark: 'javascript', name: 'JavaScript', use: 'In every project' },
+  { mark: 'sql', name: 'SQL', use: 'Schemas, joins, fast queries', featured: true },
+  { mark: 'postgres', name: 'PostgreSQL', use: 'Behind SOM' },
+  { mark: 'mysql', name: 'MySQL', use: 'Behind RMA' },
+  { mark: 'php', name: 'PHP', use: 'Back end of RMA' },
+  { mark: 'python', name: 'Python', use: 'Cleaning and moving data' },
+  { mark: 'pyspark', name: 'PySpark', use: 'ETL transforms' },
+  { mark: 'databricks', name: 'Databricks', use: 'Running pipelines' },
+  { mark: 'aws', name: 'AWS', use: 'EC2, RDS, S3, CloudFront' },
 ];
 
 export default function Skills() {
   return (
     <section id="skills">
-      <div className="section-head">
-        <span className="section-eyebrow">My Skills</span>
-        <h2 className="section-title">Technologies I work with</h2>
-      </div>
-
-      <div className="skills-grid">
-        {SKILLS.map((skill) => (
-          <div className={`skill-card ${skill.learning ? 'learning' : ''}`} key={skill.name}>
-            <div className="mark">
-              <Icon
-                icon={skill.icon}
-                width="42"
-                height="42"
-              />
-            </div>
-            <div className="name">{skill.name}</div>
-          </div>
-        ))}
+      <div className="skills-inner wrap">
+        <div className="skills-copy">
+          <h2 className="display section-title metal">What I build with</h2>
+          <p>
+            From the first screen to the last query. I also use Express, HTML5, CSS3, Bootstrap, C,
+            C++, Excel, GCP, Git, GitHub and Claude Code.
+          </p>
+        </div>
+        <ul className="skills-grid">
+          {SKILLS.map((skill) => (
+            <li key={skill.name} className={`skill ${skill.featured ? 'skill-featured' : ''}`}>
+              <SkillMark name={skill.mark} />
+              <div>
+                <h3>{skill.name}</h3>
+                <p>{skill.use}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
