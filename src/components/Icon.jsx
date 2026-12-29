@@ -1,6 +1,8 @@
 const PATHS = {
   arrow: 'M7 17L17 7M8 7h9v9',
   download: 'M12 4v11M7 11l5 5 5-5M5 20h14',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  close: 'M6 6l12 12M18 6L6 18',
   play: 'M8 5l11 7-11 7z',
   degree: 'M3 9l9-5 9 5-9 5zM7 11.5V16c3 2.5 7 2.5 10 0v-4.5',
   code: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14',

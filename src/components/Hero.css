@@ -49,6 +49,7 @@
 .hero-stage {
   --tilt-x: 9deg;
   --tilt-y: -21deg;
+  --depth: 90px;
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 0.98;
@@ -68,9 +69,9 @@
 
 .screen img { width: 100%; height: auto; }
 
-.screen-back { left: 14%; top: 0; width: 84%; transform: translateZ(-90px); }
+.screen-back { left: 14%; top: 0; width: 84%; transform: translateZ(calc(var(--depth) * -1)); }
 .screen-middle { left: 26%; top: 60%; width: 82%; }
-.screen-front { left: -4%; top: 23%; width: 88%; transform: translateZ(90px); }
+.screen-front { left: -4%; top: 23%; width: 88%; transform: translateZ(var(--depth)); }
 
 .screen-bar {
   display: flex;
@@ -84,6 +85,17 @@
   height: 9px;
   border-radius: 50%;
   background: #4A5B80;
+}
+
+/* Once the screens sit below the text, keep the tilted corners on the page */
+@media (max-width: 848px) {
+  .hero-screens { margin-inline: auto; }
+
+  .hero-stage {
+    --depth: 40px;
+    width: 88%;
+    margin-inline: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
